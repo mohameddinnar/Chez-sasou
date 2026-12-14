@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>chez sasou</title><meta name="claude:search" content="chez sasou is a mobile clothing boutique in pink and white. It shows each piece as a photo with its own price and remaining quantity, with an all or in-stock filter. Available in Arabic, French and English, with light and dark themes."><style>:root{--p:#ec4f87;--p2:#ffd9e8;--bg:#fff5f8;--card:#fff;--tx:#3a1f2d;--mu:#a07a8b;--bd:#f8dbe7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ec4f87"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>chez sasou</title><meta name="claude:search" content="chez sasou is a mobile clothing boutique in pink and white. It shows each piece as a photo with its own price and remaining quantity, with an all or in-stock filter. Available in Arabic, French and English, with light and dark themes."><style>:root{--p:#ec4f87;--p2:#ffd9e8;--bg:#fff5f8;--card:#fff;--tx:#3a1f2d;--mu:#a07a8b;--bd:#f8dbe7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1016;--card:#291821;--tx:#fbe8f0;--mu:#c79db0;--bd:#432630;--p2:#4a2433}}
 :root[data-theme=dark]{--bg:#1b1016;--card:#291821;--tx:#fbe8f0;--mu:#c79db0;--bd:#432630;--p2:#4a2433}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -27,13 +27,16 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;a
 #flt{margin:4px auto 12px;max-width:420px}
 #grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 12px 28px;max-width:960px;margin:auto}
 @media(min-width:700px){#grid{grid-template-columns:repeat(4,1fr)}}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden;cursor:pointer}
+.c{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 8px 22px rgba(236,79,135,.14);transition:transform .2s,box-shadow .2s}
 .c img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--p2)}
 .c.so img{filter:grayscale(1);opacity:.55}
-.f{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px}
-.f b{color:var(--p);font-size:16px}
-.f span{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--p2);color:var(--p);white-space:nowrap}
-.c.so .f span{background:var(--bd);color:var(--mu)}
+.f{position:absolute;left:8px;right:8px;bottom:8px;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.f b{color:#d6336c;font-size:17px;font-weight:800;letter-spacing:.2px}
+.f span{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:#3a1f2d;color:#fff;white-space:nowrap}
+.c.so .f span{background:#8a7280;color:#fff}
+.c:active{transform:scale(.98)}
+.c:after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(transparent,rgba(40,10,25,.62));pointer-events:none}
+.c.so .f b{color:#8a7280}
 .box>img{display:block;width:100%;max-height:60vh;object-fit:cover}
 .pr{color:var(--p);font-weight:700;font-size:26px}.d p{margin:6px 0 0;color:var(--mu)}
 .em{grid-column:1/-1;text-align:center;color:var(--mu);padding:40px 0;margin:0}.login{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:20px;background:var(--bg)}.login[hidden]{display:none}.lg{width:100%;max-width:360px;display:grid;gap:12px;text-align:center}.lg .logo{font-size:36px;margin-bottom:6px}.lg .btn{margin-top:4px}#err{margin:0;min-height:18px;color:#d93b4a;font-size:13px}</style></head><body><header><div class="logo">chez <span>sasou</span></div><button id="gear" class="ic" aria-label="settings">⚙️</button></header><section class="hero"><h1 data-t="hero"></h1><p data-t="sub"></p></section><div id="flt" class="seg"><button data-f="all" data-t="all"></button><button data-f="av" data-t="avail"></button></div><main id="grid"></main><div id="sheet" class="sheet" hidden><div id="box" class="box"></div></div><script type="module">import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";import{getFirestore,collection,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
