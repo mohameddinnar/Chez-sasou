@@ -39,7 +39,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;a
 .c.so .f b{color:#8a7280}
 .box>img{display:block;width:100%;max-height:60vh;object-fit:cover}
 .pr{color:var(--p);font-weight:700;font-size:26px}.d p{margin:6px 0 0;color:var(--mu)}
-.em{grid-column:1/-1;text-align:center;color:var(--mu);padding:40px 0;margin:0}.login{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:20px;background:var(--bg)}.login[hidden]{display:none}.lg{width:100%;max-width:360px;display:grid;gap:12px;text-align:center}.lg .logo{font-size:36px;margin-bottom:6px}.lg .btn{margin-top:4px}#err{margin:0;min-height:18px;color:#d93b4a;font-size:13px}</style></head><body><header><div class="logo">chez <span>sasou</span></div><button id="gear" class="ic" aria-label="settings">⚙️</button></header><section class="hero"><h1 data-t="hero"></h1><p data-t="sub"></p></section><div id="flt" class="seg"><button data-f="all" data-t="all"></button><button data-f="av" data-t="avail"></button></div><main id="grid"></main><div id="sheet" class="sheet" hidden><div id="box" class="box"></div></div><script type="module">import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";import{getFirestore,collection,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+.em{grid-column:1/-1;text-align:center;color:var(--mu);padding:40px 0;margin:0}.login{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:20px;background:var(--bg)}.login[hidden]{display:none}.lg{width:100%;max-width:360px;display:grid;gap:12px;text-align:center}.lg .logo{font-size:36px;margin-bottom:6px}.lg .btn{margin-top:4px}#err{margin:0;min-height:18px;color:#d93b4a;font-size:13px}.nw{position:absolute;top:8px;inset-inline-start:8px;z-index:2;background:#ec4f87;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.nb{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:16px;background:var(--p2);color:var(--p);font-weight:700;font-size:14px}
+.nb button{border:0;background:none;color:var(--p);font-size:18px;padding:0 4px}
+</style></head><body><header><div class="logo">chez <span>sasou</span></div><button id="gear" class="ic" aria-label="settings">⚙️</button></header><section class="hero"><h1 data-t="hero"></h1><p data-t="sub"></p></section><div id="flt" class="seg"><button data-f="all" data-t="all"></button><button data-f="av" data-t="avail"></button></div><main id="grid"></main><div id="sheet" class="sheet" hidden><div id="box" class="box"></div></div><script type="module">import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";import{getFirestore,collection,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const db=getFirestore(initializeApp({apiKey:"AIzaSyDt_P2mITdUsuaEXln221M-XMGWjbQjY58",authDomain:"chez-9a692.firebaseapp.com",projectId:"chez-9a692",storageBucket:"chez-9a692.firebasestorage.app",messagingSenderId:"889738532124",appId:"1:889738532124:web:8b2179ef2445d92f4c56d9"}));
 const I={
 ar:{set:"الإعدادات",lang:"اللغة",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",hero:"تشكيلة الشتاء",sub:"كل قطعة بكميتها وسعرها",qty:"الكمية",soon:"السعر قريباً",sold:"نفدت",all:"الكل",avail:"المتوفر",pcs:"قطعة",empty:"لا توجد سلع الآن",adm:"لوحة المالك",add:"إضافة سلعة",photo:"اختر صورة",price:"السعر",save:"حفظ",sure:"تأكيد؟",cur:"العملة",up:"رفع القائمة الأصلية",out:"تسجيل الخروج",mail:"البريد الإلكتروني",pass:"كلمة المرور",login:"دخول",bad:"بيانات الدخول غير صحيحة",np:"بدون سعر",n:"سلعة",tp:"قطعة",saved:"تم الحفظ",need:"أضف صورة وسعراً"},
@@ -76,9 +79,20 @@ const upd=()=>{const a=document.activeElement;if(a&&a.matches&&a.matches("[data-
 onSnapshot(collection(db,"items"),s=>{DATA.items=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));LOADED=true;upd()},e=>{console.error(e);LOADED=true;render()});
 onSnapshot(doc(db,"meta","shop"),s=>{if(s.exists()&&s.data().cur){DATA.cur=s.data().cur;upd()}},()=>{});
 let F="all";
+const NW={ar:["جديد",n=>"تمت إضافة "+n+" قطع جديدة"],fr:["Nouveau",n=>n+" nouveauté(s) ajoutée(s)"],en:["New",n=>n+" new item(s) added"]};
+let NEWSET=null,NB_HIDDEN=0;
+window.hideNB=()=>{NB_HIDDEN=1;render()};
 function render(){
- const it=DATA.items.filter(x=>F=="all"||x.q>0);
- $("#grid").innerHTML=!LOADED?'<p class="em">…</p>':it.length?it.map(x=>`<div class="c${x.q<1?" so":""}" data-id="${esc(x.id)}"><img src="${esc(x.img)}" alt=""><div class="f"><b>${pr(x)}</b><span>${x.q<1?t("sold"):t("qty")+" "+x.q}</span></div></div>`).join(""):`<p class="em">${t("empty")}</p>`;
+ const all=DATA.items,ids=all.map(x=>String(x.id));
+ if(LOADED&&NEWSET===null){
+   let seen=null;try{seen=JSON.parse(localStorage.safwa_seen||"null")}catch(e){}
+   if(Array.isArray(seen)){NEWSET=new Set(ids.filter(i=>!seen.includes(i)))}else{NEWSET=new Set()}
+   try{localStorage.safwa_seen=JSON.stringify(ids)}catch(e){}
+ }
+ const it=all.filter(x=>F=="all"||x.q>0);
+ const nb=(NEWSET&&NEWSET.size&&!NB_HIDDEN)?`<div class="nb"><span>${NW[S.L][1](NEWSET.size)}</span><button onclick="hideNB()">✕</button></div>`:"";
+ const cards=it.map(x=>`<div class="c${x.q<1?" so":""}" data-id="${esc(x.id)}">${NEWSET&&NEWSET.has(String(x.id))?`<span class="nw">${NW[S.L][0]}</span>`:""}<img src="${esc(x.img)}" alt=""><div class="f"><b>${pr(x)}</b><span>${x.q<1?t("sold"):t("qty")+" "+x.q}</span></div></div>`).join("");
+ $("#grid").innerHTML=!LOADED?'<p class="em">…</p>':(it.length?nb+cards:nb+`<p class="em">${t("empty")}</p>`);
  document.querySelectorAll("#flt button").forEach(b=>b.classList.toggle("on",b.dataset.f==F));
 }
 $("#flt").onclick=e=>{const b=e.target.closest("button");if(b){F=b.dataset.f;render()}};
